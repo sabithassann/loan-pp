@@ -1,0 +1,13 @@
+package com.practice.boot.dto.request;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class UserRequest {
+    private Long userId;
+    @NotBlank
+    private String userName;
+    @NotBlank
+    private String userEmail;
+}

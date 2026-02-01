@@ -1,0 +1,69 @@
+package com.practice.boot.service.impl;
+
+import com.practice.boot.dto.request.UserRequest;
+import com.practice.boot.dto.response.UserResponse;
+import com.practice.boot.exception.ResourceNotFoundException;
+import com.practice.boot.mapper.UserMapper;
+import com.practice.boot.model.User;
+import com.practice.boot.repository.UserRepository;
+import com.practice.boot.service.UserService;
+import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
+
+
+@Service
+@RequiredArgsConstructor
+public class UserServiceImpl implements UserService {
+    private static final Logger log = LoggerFactory.getLogger(UserServiceImpl.class);
+    private final UserRepository userRepository;
+    @Override
+    public UserResponse createUser(UserRequest userRequest) {
+
+        User json = UserMapper.toEntity(userRequest);
+        User createUser =userRepository.save(json);
+        log.info("User Saved Successfully->[{}]",createUser.getUserId());
+        return UserMapper.toResponse(createUser);
+
+    }
+
+    @Override
+    public UserResponse getById(Long userId) {
+        User userData = userRepository.getById(userId);
+        log.info("got data of user [{}]",userData.toString());
+        return UserMapper.toResponse(userData);
+    }
+
+    @Override
+    public List<UserResponse> getAll() {
+        List<User> allData = userRepository.findAll();
+        log.info("Got Total user Data->[{}]",allData.size());
+        return allData.stream()
+                .map(UserMapper::toResponse)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public UserResponse updateUser(Long userId, UserRequest userRequest) {
+        User findUser = userRepository.findById(userId)
+                .orElseThrow(()->new ResourceNotFoundException("User id Not found"));
+        findUser.setUserEmail(userRequest.getUserEmail());
+        findUser.setUserName(userRequest.getUserName());
+        User updateUser = userRepository.save(findUser);
+        log.info("Update user->[{}]",findUser.getUserId());
+        return UserMapper.toResponse(updateUser);
+    }
+
+    @Override
+    public void deleteUser(Long userId) {
+        User findUser = userRepository.findById(userId)
+                .orElseThrow(()->new ResourceNotFoundException("user id not found"));
+        userRepository.delete(findUser);
+    }
+}

@@ -1,0 +1,17 @@
+package com.practice.boot.service;
+
+import com.practice.boot.dto.request.UserRequest;
+import com.practice.boot.dto.response.UserResponse;
+import com.practice.boot.model.User;
+
+import java.util.List;
+
+public interface UserService {
+    UserResponse createUser(UserRequest userRequest);
+    UserResponse getById(Long userId);
+
+    List<UserResponse> getAll(UserRequest userRequest);
+    UserResponse updateUser(Long userId,UserRequest userRequest);
+
+    void deleteUser(Long userId);
+}

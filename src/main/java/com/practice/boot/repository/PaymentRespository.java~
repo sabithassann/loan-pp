@@ -1,0 +1,7 @@
+package com.practice.boot.repository;
+
+import com.practice.boot.model.Payment;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface PaymentRespository extends JpaRepository<Payment, Long> {
+}

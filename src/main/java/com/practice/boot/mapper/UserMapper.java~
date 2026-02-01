@@ -1,0 +1,29 @@
+package com.practice.boot.mapper;
+
+import com.practice.boot.dto.request.UserRequest;
+import com.practice.boot.dto.response.UserResponse;
+import com.practice.boot.model.User;
+
+import java.util.Date;
+
+public class UserMapper {
+
+    public static User toEntity(UserRequest userRequest){
+        User data = new User();
+        data.setUserName(userRequest.getUserName());
+        data.setUserEmail(userRequest.getUserEmail());
+        data.setCreatedAt(new Date());
+        data.setUpdatedAt(new Date());
+        return data;
+
+    }
+
+    public static UserResponse toResponse(User user){
+        UserResponse userResponse = UserResponse.builder()
+                .userId(user.getUserId())
+                .userEmail(user.getUserEmail())
+                .userName(user.getUserName())
+                .build();
+
+    }
+}

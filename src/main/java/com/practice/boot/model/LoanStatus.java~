@@ -1,0 +1,6 @@
+package com.practice.boot.model;
+
+public enum LoanStatus{
+
+    
+}
